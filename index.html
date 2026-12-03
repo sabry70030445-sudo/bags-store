@@ -4,140 +4,136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شركة Gold | لجميع أنواع الحقائب</title>
-    <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { font-family: 'Cairo', sans-serif; background-color: #FAF8F5; color: #1C1917; }
-        .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #AA8220 100%); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: #FAF8F5; color: #1C1917; line-height: 1.6; }
+        
+        /* الهيدر */
+        header { position: sticky; top: 0; z-index: 40; background: #0C0A09; color: #fff; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding: 14px 16px; }
+        .nav-container { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        .logo-circle { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #D4AF37, #AA8220); color: #0C0A09; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+        .brand-title { font-size: 20px; font-weight: 800; color: #FBBF24; line-height: 1.1; }
+        .brand-sub { font-size: 11px; color: #A8A29E; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-links a { color: #E7E5E4; text-decoration: none; font-size: 13px; font-weight: 600; }
+        .btn-add { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+        /* البانر الرئيسي */
+        .hero { background: linear-gradient(rgba(12, 10, 9, 0.82), rgba(12, 10, 9, 0.88)), url('https://unsplash.com') center/cover; color: #fff; text-align: center; padding: 70px 20px; }
+        .badge { display: inline-block; padding: 5px 14px; background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+        .hero h2 { font-size: 32px; font-weight: 800; margin-bottom: 14px; }
+        .hero h2 span { color: #FBBF24; }
+        .hero p { color: #D6D3D1; max-width: 600px; margin: 0 auto 28px; font-size: 15px; }
+        .btn-gold { display: inline-block; background: linear-gradient(135deg, #D4AF37, #AA8220); color: #0C0A09; font-weight: 800; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-size: 15px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+
+        /* الكتالوج والفلترة */
+        main { max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+        .catalog-header { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 30px; }
+        .catalog-header h3 { font-size: 24px; font-weight: 800; color: #1C1917; }
+        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .filter-btn { background: #fff; color: #44403C; border: 1px solid #E7E5E4; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .filter-btn.active { background: #1C1917; color: #FBBF24; border-color: #1C1917; }
+
+        /* شبكة المنتجات */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #E7E5E4; box-shadow: 0 2px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; }
+        .card-img-box { position: relative; height: 240px; background: #F5F5F4; cursor: pointer; }
+        .card-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .card-cat { position: absolute; top: 12px; right: 12px; background: rgba(12, 10, 9, 0.85); color: #FBBF24; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-title { font-size: 18px; font-weight: 700; color: #1C1917; margin-bottom: 6px; cursor: pointer; }
+        .card-colors { font-size: 12px; color: #78716C; margin-bottom: 14px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #F5F5F4; }
+        .card-price { font-size: 17px; font-weight: 800; color: #B45309; }
+        .btn-details { background: #1C1917; color: #FBBF24; border: none; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+        /* النوافذ المنبثقة (Modals) */
+        .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal.open { display: flex; }
+        .modal-content { background: #fff; border-radius: 20px; max-width: 480px; width: 100%; overflow: hidden; max-height: 90vh; overflow-y: auto; }
+        .modal-header-img { position: relative; height: 250px; background: #F5F5F4; }
+        .modal-header-img img { width: 100%; height: 100%; object-fit: cover; }
+        .btn-close { position: absolute; top: 12px; left: 12px; background: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        .modal-body { padding: 22px; }
+        .specs-box { background: #FAF8F5; padding: 14px; border-radius: 12px; margin: 16px 0; font-size: 13px; border: 1px solid #E7E5E4; }
+        .spec-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .spec-row:last-child { margin-bottom: 0; }
+        .btn-whatsapp { display: block; width: 100%; background: #059669; color: #fff; text-align: center; text-decoration: none; font-weight: 800; padding: 14px; border-radius: 12px; font-size: 15px; }
+
+        /* فورم الإضافة */
+        .form-group { margin-bottom: 12px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #D6D3D1; border-radius: 10px; font-size: 14px; }
+
+        /* الفوتر */
+        footer { background: #0C0A09; color: #D6D3D1; text-align: center; padding: 40px 16px; margin-top: 60px; border-top: 1px solid rgba(212, 175, 55, 0.3); }
+        .phones-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 24px; }
+        .phone-badge { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 25px; text-decoration: none; font-size: 13px; font-weight: 700; direction: ltr; }
     </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- الهيدر (شريط التنقل العلوي) -->
-    <header class="sticky top-0 z-40 bg-stone-950/95 backdrop-blur-md border-b border-amber-500/20 text-white">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-stone-950 font-extrabold text-xl shadow-md">G</span>
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="logo-circle">G</div>
                 <div>
-                    <h1 id="brand-name" class="text-xl font-extrabold tracking-tight text-amber-400 leading-none">شركة Gold</h1>
-                    <span class="text-[11px] text-stone-400">لجميع أنواع الحقائب</span>
+                    <h1 class="brand-title">شركة Gold</h1>
+                    <span class="brand-sub">لجميع أنواع الحقائب</span>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="#catalog" class="text-sm font-semibold text-stone-300 hover:text-amber-400 transition">الموديلات</a>
-                <a href="#contact" class="text-sm font-semibold text-stone-300 hover:text-amber-400 transition">تواصل معنا</a>
-                <button onclick="openAdminModal()" class="text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-3 py-1.5 rounded-full font-semibold transition">
-                    + إضافة شنطة
-                </button>
+            <div class="nav-links">
+                <a href="#catalog">الموديلات</a>
+                <a href="#contact">تواصل معنا</a>
+                <button onclick="openAdminModal()" class="btn-add">+ إضافة شنطة</button>
             </div>
         </div>
     </header>
 
-    <!-- البانر الرئيسي (Hero Section) -->
-    <section class="relative bg-stone-950 text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-35">
-            <img src="https://unsplash.com" alt="شركة Gold للحقائب" class="w-full h-full object-cover">
-        </div>
-        <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-            <span class="inline-block px-4 py-1 mb-4 text-xs font-bold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full">
-                جودة تدوم وتصميم يناسب كل مشوار
-            </span>
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
-                تشكيلة <span class="text-amber-400">شركة Gold</span> المتكاملة
-            </h2>
-            <p class="text-stone-300 max-w-2xl mx-auto mb-8 text-sm md:text-base leading-relaxed">
-                متخصصون في جميع أنواع الحقائب: شنط مدرسية متينة، شنط سفر عملية، هاند باج حريمي عصري، وشنط رحالة للمغامرات بأعلى خامات وأفضل الأسعار.
-            </p>
-            <a href="#catalog" class="inline-block gold-gradient text-stone-950 font-extrabold px-8 py-3.5 rounded-full shadow-lg hover:opacity-95 transition">
-                تصفح جميع الموديلات
-            </a>
-        </div>
+    <!-- البانر الرئيسي -->
+    <section class="hero">
+        <span class="badge">جودة تدوم وتصميم يناسب كل مشوار</span>
+        <h2>تشكيلة <span>شركة Gold</span> المتكاملة</h2>
+        <p>متخصصون في جميع أنواع الحقائب: شنط مدرسية متينة، شنط سفر عملية، هاند باج حريمي عصري، وشنط رحالة للمغامرات بأعلى خامات وأفضل الأسعار.</p>
+        <a href="#catalog" class="btn-gold">تصفح جميع الموديلات</a>
     </section>
 
-    <!-- قسم الفلترة والكتالوج -->
-    <main id="catalog" class="max-w-6xl mx-auto px-4 py-12">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-            <h3 class="text-2xl font-extrabold text-stone-900">كتالوج الموديلات</h3>
-            
-            <!-- أزرار الفلترة حسب النشاط -->
-            <div class="flex flex-wrap justify-center gap-2" id="filter-buttons">
-                <button onclick="filterProducts('all', this)" class="filter-btn bg-stone-900 text-amber-400 px-4 py-2 rounded-full text-xs font-bold shadow-sm transition">الكل</button>
-                <button onclick="filterProducts('هاند باج حريمي', this)" class="filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-full text-xs font-bold hover:bg-stone-100 transition">هاند باج حريمي</button>
-                <button onclick="filterProducts('شنط مدرسية', this)" class="filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-full text-xs font-bold hover:bg-stone-100 transition">شنط مدرسية</button>
-                <button onclick="filterProducts('شنط سفر', this)" class="filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-full text-xs font-bold hover:bg-stone-100 transition">شنط سفر</button>
-                <button onclick="filterProducts('شنط رحالة', this)" class="filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-full text-xs font-bold hover:bg-stone-100 transition">شنط رحالة</button>
+    <!-- الكتالوج -->
+    <main id="catalog">
+        <div class="catalog-header">
+            <h3>كتالوج الموديلات</h3>
+            <div class="filters">
+                <button onclick="filterProducts('all', this)" class="filter-btn active">الكل</button>
+                <button onclick="filterProducts('هاند باج حريمي', this)" class="filter-btn">هاند باج حريمي</button>
+                <button onclick="filterProducts('شنط مدرسية', this)" class="filter-btn">شنط مدرسية</button>
+                <button onclick="filterProducts('شنط سفر', this)" class="filter-btn">شنط سفر</button>
+                <button onclick="filterProducts('شنط رحالة', this)" class="filter-btn">شنط رحالة</button>
             </div>
         </div>
 
-        <!-- شبكة عرض الشنط -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- المنتجات هتظهر هنا أوتوماتيك -->
-        </div>
+        <div id="products-grid" class="grid"></div>
     </main>
 
-    <!-- نافذة تفاصيل الشنطة (Modal) -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-            <div class="relative h-72 bg-stone-100">
-                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
-                <button onclick="closeModal()" class="absolute top-3 left-3 bg-white/95 text-stone-900 w-9 h-9 rounded-full font-bold shadow flex items-center justify-center hover:bg-white">✕</button>
-                <span id="modal-category" class="absolute bottom-3 right-3 bg-stone-900/90 text-amber-400 text-xs font-bold px-3 py-1 rounded-full"></span>
+    <!-- نافذة تفاصيل الشنطة -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header-img">
+                <img id="modal-img" src="" alt="">
+                <button onclick="closeModal()" class="btn-close">✕</button>
+                <span id="modal-category" class="card-cat" style="top: auto; bottom: 12px;"></span>
             </div>
-            <div class="p-6">
-                <div class="flex justify-between items-start mb-2">
-                    <h4 id="modal-title" class="text-xl font-bold text-stone-900"></h4>
-                    <span id="modal-price" class="text-lg font-extrabold text-amber-700"></span>
+            <div class="modal-body">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 id="modal-title" style="font-size: 20px; font-weight: 800;"></h4>
+                    <span id="modal-price" class="card-price"></span>
                 </div>
-                <p id="modal-desc" class="text-stone-600 text-sm mb-4 leading-relaxed"></p>
+                <p id="modal-desc" style="font-size: 14px; color: #57534E;"></p>
                 
-                <div class="bg-stone-50 p-3.5 rounded-xl mb-5 space-y-2 text-xs text-stone-700 border border-stone-200/60">
-                    <div class="flex justify-between">
-                        <span class="font-bold">المقاس والأبعاد:</span>
-                        <span id="modal-dimensions"></span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="font-bold">الخامة والمواصفات:</span>
-                        <span id="modal-material"></span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold">الألوان المتاحة:</span>
-                        <span id="modal-colors" class="font-semibold text-stone-900"></span>
-                    </div>
+                <div class="specs-box">
+                    <div class="spec-row"><strong>المقاس والأبعاد:</strong> <span id="modal-dimensions"></span></div>
+                    <div class="spec-row"><strong>الخامة والمواصفات:</strong> <span id="modal-material"></span></div>
+                    <div class="spec-row"><strong>الألوان المتاحة:</strong> <span id="modal-colors" style="font-weight: 700;"></span></div>
                 </div>
 
-                <a id="whatsapp-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
-                    <span>اطلب الآن عبر واتساب</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة إضافة شنطة جديدة بسهولة من الموبايل -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h4 class="text-lg font-bold text-stone-900">إضافة موديل جديد - شركة Gold</h4>
-                <button onclick="closeAdminModal()" class="text-stone-500 hover:text-stone-900 font-bold">✕</button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <input id="new-name" type="text" placeholder="اسم الموديل (مثلاً: شنطة سفر ترولي 24 بوصة)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <input id="new-price" type="text" placeholder="السعر (مثلاً: 1200 جنيه)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <select id="new-category" class="w-full border border-stone-300 rounded-lg p-2.5 bg-white font-semibold">
-                    <option value="هاند باج حريمي">هاند باج حريمي</option>
-                    <option value="شنط مدرسية">شنط مدرسية</option>
-                    <option value="شنط سفر">شنط سفر</option>
-                    <option value="شنط رحالة">شنط رحالة</option>
-                </select>
-                <input id="new-img" type="text" placeholder="رابط الصورة (URL)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <input id="new-dimensions" type="text" placeholder="المقاس (مثلاً: 45 × 30 × 18 سم)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <input id="new-material" type="text" placeholder="الخامة (مثلاً: وتر بروف مستورد)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <input id="new-colors" type="text" placeholder="الألوان (مثلاً: أسود، كحلي، رمادي)" class="w-full border border-stone-300 rounded-lg p-2.5">
-                <textarea id="new-desc" placeholder="وصف وتفاصيل الشنطة..." class="w-full border border-stone-300 rounded-lg p-2.5" rows="2"></textarea>
-                <button onclick="addNewBag()" class="w-full gold-gradient text-stone-950 font-extrabold py-3 rounded-xl shadow">إضافة للمعرض فوراً</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- الفوتر وقسم التواصل (أسفل الصفحة) -->
-    <footer id="contact" class="bg-stone-950 text-stone-300 py-12 mt-16 text-center text-sm border-t border-amber-500/20">
-        <div class="max-w-4xl mx-auto px-4">
